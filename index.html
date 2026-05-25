@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Session - Spiritual Badass Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #FEFCF9;
+  color: #2C2C2C;
+  line-height: 1.7;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+/* Hero */
+.hero {
+  background: #1E3329;
+  padding: 3.5rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(201,169,110,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(196,102,58,0.05) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+.hero-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #C9A96E;
+  margin-bottom: 1.2rem;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: #F5EDE0;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 0.95rem;
+  color: rgba(245,237,224,0.7);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+.gold-line {
+  width: 60px;
+  height: 1px;
+  background: #C9A96E;
+  margin: 1.5rem auto;
+}
+
+/* Form Container */
+.form-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* Sections */
+.form-section {
+  margin-bottom: 2.5rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #1E3329;
+  margin-bottom: 0.4rem;
+}
+.section-subtitle {
+  font-size: 0.82rem;
+  color: #2D4A3E;
+  opacity: 0.7;
+  margin-bottom: 1.5rem;
+}
+
+/* Fields */
+.field { margin-bottom: 1.4rem; }
+.field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #2D4A3E;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.01em;
+}
+.field label .hint {
+  font-weight: 300;
+  color: #999;
+  font-style: italic;
+}
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="date"],
+.field input[type="time"],
+.field input[type="url"],
+.field textarea,
+.field select,
+.field-row-3 select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(45,74,62,0.2);
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #2C2C2C;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 0l6 6 6-6' fill='none' stroke='%232D4A3E' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;
+  background-size: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: #C9A96E;
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.1);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.7;
+}
+
+/* Row for DOB time + location */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.field-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Business toggle */
+.toggle-section {
+  background: #FAF6F1;
+  border: 1px solid rgba(45,74,62,0.1);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+.toggle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #1E3329;
+}
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(45,74,62,0.2);
+  border-radius: 26px;
+  transition: 0.3s;
+}
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+.toggle-switch input:checked + .toggle-slider {
+  background: #2D4A3E;
+}
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+.toggle-note {
+  font-size: 0.78rem;
+  color: #999;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.business-fields {
+  display: none;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(45,74,62,0.1);
+}
+.business-fields.show { display: block; }
+
+/* Radio / Checkbox */
+.radio-group {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.3rem;
+}
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.radio-option input[type="radio"] {
+  accent-color: #2D4A3E;
+  width: 16px;
+  height: 16px;
+}
+
+/* Submit */
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  background: #C4663A;
+  color: #FEFCF9;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 2rem;
+}
+.submit-btn:hover { background: #A8522B; }
+.submit-btn:active { transform: scale(0.99); }
+
+/* Footer */
+.form-footer {
+  text-align: center;
+  padding: 2rem 1.5rem 3rem;
+  font-size: 0.78rem;
+  color: #999;
+}
+
+/* Divider */
+.section-divider {
+  width: 40px;
+  height: 1px;
+  background: #C9A96E;
+  margin: 2.5rem 0;
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+  .hero h1 { font-size: 2rem; }
+  .field-row, .field-row-3 { grid-template-columns: 1fr; }
+  .form-container { padding: 2rem 1.2rem 3rem; }
+  .toggle-section { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Spiritual Badass Academy</div>
+    <h1>VIP Session Intake</h1>
+    <div class="gold-line"></div>
+    <p>Fill this out before our session so I can prepare your charts, readings, and come ready to give you real clarity and direction.</p>
+  </div>
+</div>
+
+<div class="form-container">
+  <form id="vipForm">
+
+    <!-- About You -->
+    <div class="form-section">
+      <h2 class="section-title">About You</h2>
+      <p class="section-subtitle">The basics so I can pull your charts</p>
+
+      <div class="field">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="full_name" required placeholder="As it appears on your birth certificate">
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="your@email.com">
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of birth</label>
+        <input type="text" id="dob" name="dob" required placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10">
+        <p style="font-size: 0.78rem; color: #C4663A; margin-top: 0.35rem; font-style: italic;">Please use day/month/year format - e.g. 25/05/1990</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="birthTime">Time of birth <span class="hint">(as exact as possible)</span></label>
+          <input type="time" id="birthTime" name="birth_time" required>
+        </div>
+        <div class="field">
+          <label for="birthLocation">Place of birth</label>
+          <input type="text" id="birthLocation" name="birth_location" required placeholder="City, Country">
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- Session Focus -->
+    <div class="form-section">
+      <h2 class="section-title">Your Session</h2>
+      <p class="section-subtitle">So I know where to focus your reading and our time together</p>
+
+      <div class="field">
+        <label for="clarity">What do you most want clarity and direction on right now?</label>
+        <textarea id="clarity" name="clarity" required placeholder="Be as honest and specific as you like. This is sacred space - nothing is too big or too small."></textarea>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- Business Section (Toggle) -->
+    <div class="toggle-section">
+      <div class="toggle-header" onclick="toggleBusiness()">
+        <div>
+          <h3>Do you have a business?</h3>
+          <p class="toggle-note">If yes, I will scope how we can support you beyond this session</p>
+        </div>
+        <label class="toggle-switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="hasBusiness" name="has_business" onchange="toggleBusiness()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="business-fields" id="businessFields">
+
+        <div class="field">
+          <label for="businessName">Business name</label>
+          <input type="text" id="businessName" name="business_name" placeholder="What's your business called?">
+        </div>
+
+        <div class="field">
+          <label for="website">Website</label>
+          <input type="url" id="website" name="website" placeholder="https://yourbusiness.com">
+        </div>
+
+        <div class="field">
+          <label for="socials">Socials <span class="hint">(Instagram, Facebook, TikTok - whatever you use)</span></label>
+          <textarea id="socials" name="socials" placeholder="Drop your handles or links here" style="min-height: 80px;"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Do you currently use AI in your business?</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="uses_ai" value="yes"> Yes
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="uses_ai" value="no"> No
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="uses_ai" value="a little"> A little
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="crm">What CRM or systems do you use? <span class="hint">(if any)</span></label>
+          <input type="text" id="crm" name="crm" placeholder="e.g. GoHighLevel, Dubsado, HoneyBook, nothing yet...">
+        </div>
+
+        <div class="field">
+          <label for="offers">What are your current offers?</label>
+          <textarea id="offers" name="current_offers" placeholder="What do you sell or offer right now? Services, programs, products - give me a quick rundown." style="min-height: 100px;"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="idealClient">Who is your ideal person to work with?</label>
+          <textarea id="idealClient" name="ideal_client" placeholder="Describe the kind of person you love working with and get the best results for." style="min-height: 100px;"></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">Submit My Details</button>
+
+  </form>
+</div>
+
+<div class="form-footer">
+  Spiritual Badass Academy &middot; Sacred space meets real talk
+</div>
+
+<script>
+const EDGE_FN = 'https://jiquevvzrdavgqonvvug.supabase.co/functions/v1/sba-vip-intake';
+
+function toggleBusiness() {
+  const checkbox = document.getElementById('hasBusiness');
+  const fields = document.getElementById('businessFields');
+  if (event && event.currentTarget !== checkbox && event.currentTarget !== checkbox.parentElement) {
+    checkbox.checked = !checkbox.checked;
+  }
+  fields.classList.toggle('show', checkbox.checked);
+}
+
+document.getElementById('vipForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  btn.style.opacity = '0.7';
+
+  const formData = new FormData(this);
+  const data = Object.fromEntries(formData.entries());
+  // Convert DD/MM/YYYY to YYYY-MM-DD for database
+  const parts = data.dob.split(/[\/\-\.]/);
+  if (parts.length === 3) {
+    data.dob = `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}`;
+  }
+  data.has_business = document.getElementById('hasBusiness').checked;
+
+  try {
+    const res = await fetch(EDGE_FN, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || 'Something went wrong');
+    }
+
+    // Success state
+    btn.textContent = 'Received - thank you';
+    btn.style.background = '#2D4A3E';
+    btn.style.opacity = '1';
+
+    // Replace form with confirmation message
+    document.getElementById('vipForm').innerHTML = `
+      <div style="text-align: center; padding: 3rem 1rem;">
+        <div style="width: 50px; height: 1px; background: #C9A96E; margin: 0 auto 2rem;"></div>
+        <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #1E3329; font-weight: 400; margin-bottom: 1rem;">Thank you, ${data.full_name.split(' ')[0]}</h2>
+        <p style="color: #2D4A3E; font-size: 0.95rem; line-height: 1.8; max-width: 400px; margin: 0 auto;">I have everything I need to prepare your charts and reading. I will be in touch before our session.</p>
+        <div style="width: 50px; height: 1px; background: #C9A96E; margin: 2rem auto 0;"></div>
+      </div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch (err) {
+    btn.textContent = 'Submit My Details';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    alert('Something went wrong submitting the form. Please try again or email Kelly directly.');
+    console.error('Submit error:', err);
+  }
+});
+</script>
+
+</body>
+</html>
